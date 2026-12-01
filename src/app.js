@@ -184,6 +184,7 @@ $("#undoStop").onclick = () => {
 };
 function renderTour() {
   const t = tour();
+  $("#routesLayer").checked = state.routesOn !== false;
   $("#undoStop").disabled = !deletedTourStops.get(t)?.length || (typeof workspaceCanEdit === "function" && !workspaceCanEdit());
   const numberedStops = t.stops.filter(s => dateKey(s.date) !== null && s.venueId && hasLocation(state.venues.find(v => v.id === s.venueId) || {})).slice().sort((a,b) => dateKey(a.date)-dateKey(b.date));
   $("#tourSelect").innerHTML = '<option value="" disabled>Select Tour</option>' + state.tours
@@ -627,6 +628,7 @@ async function drawTour(showFeedback = false) {
         })
         .addTo(tourMarkers);
   });
+  if (state.routesOn === false) return;
   let totalD = 0,
     totalT = 0,
     fail = 0;
@@ -810,6 +812,11 @@ $("#tourLayer").checked = state.tourOn;
 $("#timesLayer").checked = state.times;
 $("#tourLayer").onchange = () => {
   state.tourOn = $("#tourLayer").checked;
+  save();
+  drawTour();
+};
+$("#routesLayer").onchange = () => {
+  state.routesOn = $("#routesLayer").checked;
   save();
   drawTour();
 };

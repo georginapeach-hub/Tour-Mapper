@@ -13,8 +13,13 @@ function clientDate(value){const m=/^(\d{2})\/(\d{2})\/(\d{2})$/.exec(value);if(
   document.querySelector('#snapshotDate').textContent='Read-only tour snapshot · '+new Date(data.created).toLocaleDateString('en-GB');
   const map=L.map('clientMap').setView([54.4,-3.1],6);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19}).addTo(map);
   const routeLayer=L.layerGroup().addTo(map);
-  const routeToggle=document.querySelector('#clientRoutes');
-  routeToggle.onchange=()=>{if(routeToggle.checked)routeLayer.addTo(map);else map.removeLayer(routeLayer);};
+  let routesVisible=true;
+  const routeButtons=[...document.querySelectorAll('[data-client-routes]')];
+  routeButtons.forEach(button=>button.onclick=()=>{
+    routesVisible=!routesVisible;
+    if(routesVisible)routeLayer.addTo(map);else map.removeLayer(routeLayer);
+    routeButtons.forEach(b=>{b.textContent=routesVisible?'Hide driving routes':'Show driving routes';b.setAttribute('aria-pressed',String(routesVisible));});
+  });
   const markers=[],points=[],valid=s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&Math.abs(s.lat)<=90&&Math.abs(s.lng)<=180;
   const fit=()=>{if(points.length)map.fitBounds(points,{padding:[40,40],maxZoom:12});};document.querySelector('#fitClient').onclick=fit;
   for(let i=0;i<stops.length;i++){

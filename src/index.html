@@ -18,7 +18,7 @@
       defer
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     ></script>
-    <script defer src="app.js?v=27"></script>
+    <script defer src="app.js?v=28"></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.3/dist/umd/supabase.js"
@@ -111,7 +111,9 @@
           <label class="layer"
             ><span class="dot blue"></span><span>Current tour</span
             ><input type="checkbox" id="tourLayer" checked /></label
-          ><label class="layer"
+          >
+          <label class="layer"><span>Driving routes</span><input type="checkbox" id="routesLayer" checked></label>
+          <label class="layer"
             ><span class="time-icon">◷</span><span>Driving times</span
             ><input type="checkbox" id="timesLayer"
           /></label>
