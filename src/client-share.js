@@ -1,6 +1,6 @@
 function clientTourSnapshot(t= tour()) {
   const stops=t.stops.filter(s=>dateKey(s.date)!==null&&s.venueId).slice().sort((a,b)=>dateKey(a.date)-dateKey(b.date));
-  return {version:1,name:t.name,created:new Date().toISOString(),stops:stops.map((s,i)=>{
+  return {version:1,name:t.name === "On The Record May - July Tour" ? "On The Record 2027 Tour" : t.name,created:new Date().toISOString(),stops:stops.map((s,i)=>{
     const v=state.venues.find(v=>v.id===s.venueId),info=t.stopInformation?.[s.id],suggestion=v&&tourSuggestionFor(v,t);
     if(!v)return null;
     // Explicit allowlist: never include contacts, notes, deals, spaces or workspace data.

@@ -8,9 +8,13 @@ function clientDate(value){const m=/^(\d{2})\/(\d{2})\/(\d{2})$/.exec(value);if(
   const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))));
   if(data.version!==1||typeof data.name!=='string'||!Array.isArray(data.stops)||data.stops.length>1000)throw Error('This client link is not a valid tour.');
   const stops=data.stops;if(stops.some(s=>typeof s.name!=='string'||!clientDate(s.date)))throw Error('This tour contains invalid dates. Ask for a new link.');
-  document.title=data.name+' · Tour Mapper';document.querySelector('#tourTitle').textContent=data.name;
+  const displayName = data.name === 'On The Record May - July Tour' ? 'On The Record 2027 Tour' : data.name;
+  document.title=displayName+' · Tour Mapper';document.querySelector('#tourTitle').textContent=displayName;
   document.querySelector('#snapshotDate').textContent='Read-only tour snapshot · '+new Date(data.created).toLocaleDateString('en-GB');
   const map=L.map('clientMap').setView([54.4,-3.1],6);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19}).addTo(map);
+  const routeLayer=L.layerGroup().addTo(map);
+  const routeToggle=document.querySelector('#clientRoutes');
+  routeToggle.onchange=()=>{if(routeToggle.checked)routeLayer.addTo(map);else map.removeLayer(routeLayer);};
   const markers=[],points=[],valid=s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&Math.abs(s.lat)<=90&&Math.abs(s.lng)<=180;
   const fit=()=>{if(points.length)map.fitBounds(points,{padding:[40,40],maxZoom:12});};document.querySelector('#fitClient').onclick=fit;
   for(let i=0;i<stops.length;i++){
@@ -26,8 +30,8 @@ function clientDate(value){const m=/^(\d{2})\/(\d{2})\/(\d{2})$/.exec(value);if(
   let failed=false;
   for(let i=1;i<stops.length;i++){
    const a=stops[i-1],b=stops[i];if(a.route===false||!valid(a)||!valid(b))continue;
-   try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();const route=await r.json();if(route.code!=='Ok'||!route.routes?.[0])throw Error();L.geoJSON(route.routes[0].geometry,{style:{color:'#872f40',weight:4,opacity:.85}}).addTo(map);}
-   catch{failed=true;L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#872f40',weight:3,dashArray:'6 8'}).addTo(map);}
+   try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();const route=await r.json();if(route.code!=='Ok'||!route.routes?.[0])throw Error();L.geoJSON(route.routes[0].geometry,{style:{color:'#872f40',weight:4,opacity:.85}}).addTo(routeLayer);}
+   catch{failed=true;L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#872f40',weight:3,dashArray:'6 8'}).addTo(routeLayer);}
   }
   if(failed)document.querySelector('#clientError').textContent='Some road routes are unavailable. Dashed lines show connections only.';
  }catch(e){document.querySelector('#clientError').textContent=e.message||'This tour could not load.';}
