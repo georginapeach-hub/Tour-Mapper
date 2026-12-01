@@ -1756,3 +1756,5 @@ body .schedule-section #addStop span{font:inherit;vertical-align:baseline;margin
 
 #stops .stop.tour-date-gap {margin-top:12px;padding-top:12px;}
 #stops .stop.tour-date-gap::before {content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid #c78a9366;}
+
+.schedule-section #createClientVersion{display:block;width:100%;margin:0 0 20px;padding:10px 12px;}
