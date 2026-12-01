@@ -345,7 +345,7 @@ function renderTourDateDividers() {
   document.querySelectorAll("#stops .stop").forEach(el => el.classList.remove("tour-date-gap"));
   const dated = tour().stops.filter(s => dateKey(s.date) !== null).slice().sort((a,b) => dateKey(a.date)-dateKey(b.date));
   for (let i=1;i<dated.length;i++) {
-    if (dateKey(dated[i].date)-dateKey(dated[i-1].date) > 7*86400000) {
+    if (dateKey(dated[i].date)-dateKey(dated[i-1].date) > 6*86400000) {
       const row = [...document.querySelectorAll("#stops .stop")].find(el => el.dataset.id === dated[i].id);
       row?.classList.add("tour-date-gap");
     }

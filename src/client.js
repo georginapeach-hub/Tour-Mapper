@@ -24,7 +24,7 @@ function clientDate(value){const m=/^(\d{2})\/(\d{2})\/(\d{2})$/.exec(value);if(
   const fit=()=>{if(points.length)map.fitBounds(points,{padding:[40,40],maxZoom:12});};document.querySelector('#fitClient').onclick=fit;
   for(let i=0;i<stops.length;i++){
    const s=stops[i],date=clientDate(s.date),day=['Sun','Mon','Tues','Weds','Thurs','Fri','Sat'][date.getUTCDay()],row=document.createElement('div');row.className='client-stop';
-   if(i&&date-clientDate(stops[i-1].date)>7*86400000)row.classList.add('client-gap');
+   if(i&&date-clientDate(stops[i-1].date)>6*86400000)row.classList.add('client-gap');
    row.innerHTML=`<button aria-label="Show stop ${i+1} on map" ${valid(s)?'':'disabled'}>${i+1}</button><span>${textEscape(s.date)}</span><span>${day}</span><div><strong>${textEscape(s.name)}</strong><small>${textEscape(s.town)}${s.status?' · '+textEscape(s.status):''}</small></div>`;
    document.querySelector('#clientSchedule').appendChild(row);
    if(!valid(s))continue;
