@@ -10,7 +10,7 @@ function clientDate(value){const m=/^(\d{2})\/(\d{2})\/(\d{2})$/.exec(value);if(
   const stops=data.stops;if(stops.some(s=>typeof s.name!=='string'||!clientDate(s.date)))throw Error('This tour contains invalid dates. Ask for a new link.');
   document.title=data.name+' · Tour Mapper';document.querySelector('#tourTitle').textContent=data.name;
   document.querySelector('#snapshotDate').textContent='Read-only tour snapshot · '+new Date(data.created).toLocaleDateString('en-GB');
-  const map=L.map('clientMap').setView([54.4,-3.1],6);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19}).addTo(map);
+  const map=L.map('clientMap').setView([54.4,-3.1],6);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19}).addTo(map);
   const markers=[],points=[],valid=s=>Number.isFinite(s.lat)&&Number.isFinite(s.lng)&&Math.abs(s.lat)<=90&&Math.abs(s.lng)<=180;
   const fit=()=>{if(points.length)map.fitBounds(points,{padding:[40,40],maxZoom:12});};document.querySelector('#fitClient').onclick=fit;
   for(let i=0;i<stops.length;i++){
